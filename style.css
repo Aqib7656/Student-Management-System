@@ -1,0 +1,119 @@
+/* style.css - simple dashboard style */
+:root{
+    --bg:#f5f7fb;
+    --panel:#ffffff;
+    --muted:#6b7280;
+    --accent:#2563eb;
+    --accent-2:#0ea5a4;
+    --danger:#ef4444;
+    --text:#0f172a;
+    --card:#eef2ff;
+    --shadow: 0 6px 18px rgba(15,23,42,0.06);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  html,body,#root{height:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#f8fbff 0%,var(--bg) 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    font-size:14px;
+  }
+  .app{display:flex; min-height:100vh}
+  
+  /* Sidebar */
+  .sidebar{
+    width:220px;
+    background:linear-gradient(180deg,#0f172a 0%, #0b1220 100%);
+    color:#fff;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .brand{
+    font-weight:700;
+    font-size:16px;
+    margin-bottom:10px;
+  }
+  .sidebar nav{display:flex;flex-direction:column; gap:6px}
+  .nav-btn{
+    background:transparent;
+    border:0;
+    color:rgba(255,255,255,0.95);
+    text-align:left;
+    padding:8px 10px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .nav-btn:hover{background:rgba(255,255,255,0.04)}
+  .nav-btn.active{background:rgba(255,255,255,0.06); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02)}
+  .sidebar-footer{font-size:12px;color:rgba(255,255,255,0.6); margin-top:12px}
+  .danger{
+    margin-top:10px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.06);
+    color:#ffd6d6;
+    padding:8px;
+    border-radius:6px;
+    cursor:pointer;
+  }
+  
+  /* Main */
+  .main{flex:1; display:flex; flex-direction:column; min-height:100vh}
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 22px; border-bottom:1px solid #e6eef8; background:transparent;
+  }
+  .topbar h1{margin:0; font-size:18px}
+  .top-actions button{margin-left:8px; padding:8px 10px; border-radius:6px; border:1px solid #dbeafe; background:#fff; cursor:pointer}
+  .content{padding:18px; flex:1}
+  
+  /* Views */
+  .view{display:none}
+  .view.active{display:block}
+  
+  /* Cards */
+  .cards{display:flex; gap:12px; margin-bottom:14px}
+  .card{background:var(--panel); padding:14px; border-radius:10px; box-shadow:var(--shadow); flex:1; min-width:140px}
+  .card-title{font-size:13px; color:var(--muted)}
+  .card-value{font-size:24px; font-weight:700; margin-top:8px}
+  
+  /* Panels */
+  .panel{background:var(--panel); padding:14px; border-radius:10px; box-shadow:var(--shadow); margin-bottom:12px}
+  .form-panel{max-width:560px}
+  .row{display:flex; flex-direction:column; margin-bottom:10px}
+  .row label{font-size:13px; color:var(--muted); margin-bottom:6px}
+  .row input, .row select, .row textarea{
+    padding:8px 10px; border-radius:8px; border:1px solid #e6eef8; outline:none;
+    background: #fff; font-size:14px;
+  }
+  .btn-row{display:flex; gap:8px; align-items:center}
+  button{background:var(--accent); color:#fff; border:0; padding:8px 12px; border-radius:8px; cursor:pointer}
+  button.muted{background:transparent; color:var(--muted); border:1px dashed #e6eef8}
+  button.danger{background:var(--danger)}
+  .req{color:var(--danger); margin-left:6px}
+  
+  /* Table */
+  .table-wrap{overflow:auto; margin-top:8px}
+  table{width:100%; border-collapse:collapse; min-width:640px}
+  thead th{background:#f1f5f9; padding:10px; text-align:left; font-size:13px}
+  tbody td{padding:10px; border-top:1px solid #f1f5f9}
+  .actions button{margin-right:6px; padding:6px 8px; font-size:13px}
+  
+  /* Small helpers */
+  .muted{color:var(--muted); background:transparent; border:0}
+  .quick{display:flex; gap:8px; flex-wrap:wrap}
+  .report-area{background:#fafbff; padding:10px; border-radius:8px; min-height:80px}
+  .footer{padding:12px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid #edf2f7}
+  
+  /* Responsive */
+  @media (max-width:900px){
+    .sidebar{display:none}
+    .app{flex-direction:column}
+    .topbar{flex-direction:column; align-items:flex-start; gap:10px}
+  }
+  

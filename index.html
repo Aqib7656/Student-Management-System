@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Management System (Offline)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">SMS — Offline</div>
+      <nav>
+        <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+        <button class="nav-btn" data-target="students">Students</button>
+        <button class="nav-btn" data-target="courses">Courses</button>
+        <button class="nav-btn" data-target="enroll">Enrollments</button>
+        <button class="nav-btn" data-target="attendance">Attendance</button>
+        <button class="nav-btn" data-target="grades">Grades</button>
+        <button class="nav-btn" data-target="reports">Reports</button>
+        <hr/>
+        <button id="clearStorage" class="danger">Clear ALL Data</button>
+      </nav>
+      <div class="sidebar-footer">LocalStorage based — Offline</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="top-actions">
+          <button id="exportData">Export JSON</button>
+          <button id="importBtn">Import JSON</button>
+          <input type="file" id="importFile" style="display:none" accept=".json" />
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- Dashboard -->
+        <div id="dashboard" class="view active">
+          <div class="cards">
+            <div class="card">
+              <div class="card-title">Students</div>
+              <div class="card-value" id="cardStudents">0</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Courses</div>
+              <div class="card-value" id="cardCourses">0</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Enrollments</div>
+              <div class="card-value" id="cardEnroll">0</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Attendance Records</div>
+              <div class="card-value" id="cardAttendance">0</div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Quick Actions</h3>
+            <div class="quick">
+              <button id="qaAddStudent">Add Student</button>
+              <button id="qaAddCourse">Add Course</button>
+              <button id="qaEnroll">Enroll</button>
+              <button id="qaAttendance">Mark Attendance</button>
+            </div>
+            <p class="muted">This app stores data in your browser using <strong>localStorage</strong>. Data remains until you clear it.</p>
+          </div>
+        </div>
+
+        <!-- Students -->
+        <div id="students" class="view">
+          <div class="panel form-panel">
+            <h3>Add Student</h3>
+            <form id="studentForm">
+              <div class="row">
+                <label>Name<span class="req">*</span></label>
+                <input required id="s_name" />
+              </div>
+              <div class="row">
+                <label>Email</label>
+                <input id="s_email" />
+              </div>
+              <div class="row">
+                <label>Date of Birth</label>
+                <input id="s_dob" placeholder="YYYY-MM-DD" />
+              </div>
+              <div class="row btn-row">
+                <button type="submit">Add Student</button>
+                <button type="button" id="clearStudentForm" class="muted">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Students List</h3>
+            <input id="studentSearch" placeholder="Search by name or ID" />
+            <div class="table-wrap">
+              <table id="studentsTable">
+                <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>DOB</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Courses -->
+        <div id="courses" class="view">
+          <div class="panel form-panel">
+            <h3>Add Course</h3>
+            <form id="courseForm">
+              <div class="row">
+                <label>Code<span class="req">*</span></label>
+                <input required id="c_code" />
+              </div>
+              <div class="row">
+                <label>Title<span class="req">*</span></label>
+                <input required id="c_title" />
+              </div>
+              <div class="row">
+                <label>Credits</label>
+                <input id="c_credit" type="number" min="0" value="3" />
+              </div>
+              <div class="row btn-row">
+                <button type="submit">Add Course</button>
+                <button type="button" id="clearCourseForm" class="muted">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Courses List</h3>
+            <input id="courseSearch" placeholder="Search by code or title" />
+            <div class="table-wrap">
+              <table id="coursesTable">
+                <thead><tr><th>ID</th><th>Code</th><th>Title</th><th>Credits</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enrollments -->
+        <div id="enroll" class="view">
+          <div class="panel form-panel">
+            <h3>Enroll Student</h3>
+            <form id="enrollForm">
+              <div class="row">
+                <label>Student</label>
+                <select id="en_slist"></select>
+              </div>
+              <div class="row">
+                <label>Course</label>
+                <select id="en_clist"></select>
+              </div>
+              <div class="row btn-row">
+                <button type="submit">Enroll</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Enrollments</h3>
+            <div class="table-wrap">
+              <table id="enrollTable">
+                <thead><tr><th>Student ID</th><th>Student</th><th>Course ID</th><th>Course</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance -->
+        <div id="attendance" class="view">
+          <div class="panel form-panel">
+            <h3>Mark Attendance</h3>
+            <form id="attForm">
+              <div class="row">
+                <label>Course</label>
+                <select id="att_course"></select>
+              </div>
+              <div class="row">
+                <label>Date</label>
+                <input id="att_date" placeholder="YYYY-MM-DD" />
+              </div>
+              <div class="row btn-row">
+                <button type="button" id="loadRoster">Load Roster</button>
+              </div>
+
+              <div id="attendanceList" style="margin-top:12px"></div>
+              <div class="row btn-row">
+                <button type="submit">Save Attendance</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Attendance Records</h3>
+            <div class="table-wrap">
+              <table id="attTable">
+                <thead><tr><th>Student</th><th>Course</th><th>Date</th><th>Present</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grades -->
+        <div id="grades" class="view">
+          <div class="panel form-panel">
+            <h3>Add / Update Grade</h3>
+            <form id="gradeForm">
+              <div class="row">
+                <label>Student</label>
+                <select id="g_student"></select>
+              </div>
+              <div class="row">
+                <label>Course</label>
+                <select id="g_course"></select>
+              </div>
+              <div class="row">
+                <label>Grade (0-100)</label>
+                <input id="g_value" type="number" step="0.01" min="0" max="100" />
+              </div>
+              <div class="row btn-row">
+                <button type="submit">Save Grade</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Grades</h3>
+            <div class="table-wrap">
+              <table id="gradesTable">
+                <thead><tr><th>Student</th><th>Course</th><th>Grade</th><th>Actions</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports -->
+        <div id="reports" class="view">
+          <div class="panel">
+            <h3>Student Transcript</h3>
+            <div class="row">
+              <label>Student</label>
+              <select id="r_student"></select>
+            </div>
+            <div id="transcriptArea" class="report-area"></div>
+          </div>
+
+          <div class="panel" style="margin-top:16px">
+            <h3>Course Roster & Attendance Summary</h3>
+            <div class="row">
+              <label>Course</label>
+              <select id="r_course"></select>
+            </div>
+            <div id="courseReport" class="report-area"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="footer">Made for coursework — Offline localStorage app</footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
